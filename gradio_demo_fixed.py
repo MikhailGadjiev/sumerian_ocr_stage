@@ -265,13 +265,22 @@ def render_lineart_autography(
         ):
             cfs = float(box_confs[i])
             conf_size = int(max(9, min(26, font_size * 0.30)))
-            try:
-                if font_path is not None:
-                    font_small = ImageFont.truetype(str(font_path), size=conf_size)
-                else:
-                    font_small = ImageFont.load_default()
-            except OSError:
-                font_small = ImageFont.load_default()
+            # Для числовых confidence-подписей используем обычный латинский шрифт,
+            # а не Noto Sans Cuneiform. Иначе цифры и служебные символы могут
+            # отображаться как квадратики рядом с bbox.
+            latin_font_candidates = [
+                Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+                Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"),
+                Path("/usr/share/fonts/truetype/freefont/FreeSans.ttf"),
+            ]
+            font_small = ImageFont.load_default()
+            for fp in latin_font_candidates:
+                if fp.is_file():
+                    try:
+                        font_small = ImageFont.truetype(str(fp), size=conf_size)
+                        break
+                    except OSError:
+                        continue
             gap = max(2.0, float(conf_size) * 0.35)
             draw.text(
                 (cx, sy2 + gap),
@@ -289,13 +298,21 @@ def render_lineart_autography(
 
     if bbox_overlay:
         tag_size = int(max(10, min(22, 14 * scale)))
-        try:
-            if font_path is not None:
-                tag_font = ImageFont.truetype(str(font_path), size=tag_size)
-            else:
-                tag_font = ImageFont.load_default()
-        except OSError:
-            tag_font = ImageFont.load_default()
+        # Номера bbox вида [0], [1] — это служебный латинский текст,
+        # поэтому для них также используем обычный системный шрифт.
+        latin_font_candidates = [
+            Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+            Path("/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf"),
+            Path("/usr/share/fonts/truetype/freefont/FreeSans.ttf"),
+        ]
+        tag_font = ImageFont.load_default()
+        for fp in latin_font_candidates:
+            if fp.is_file():
+                try:
+                    tag_font = ImageFont.truetype(str(fp), size=tag_size)
+                    break
+                except OSError:
+                    continue
         for i, bbox in enumerate(fb):
             x1, y1, x2, y2 = bbox
             sx1, sy1 = x1 * scale, y1 * scale

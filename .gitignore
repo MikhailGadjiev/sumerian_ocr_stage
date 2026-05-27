@@ -8,3 +8,7 @@ __pycache__/
 
 .venv/
 uv.lock
+
+*backup*.py
+*Копия*.py
+*.txt
