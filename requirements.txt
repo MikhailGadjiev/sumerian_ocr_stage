@@ -1,0 +1,9 @@
+gradio
+ultralytics
+scikit-learn
+opencv-python
+pillow
+pyyaml
+numpy
+torch
+torchvision

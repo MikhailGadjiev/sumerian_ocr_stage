@@ -1,0 +1,7 @@
+venv/
+weights/
+*.pt
+*.pth
+*.safetensors
+__pycache__/
+*.pyc
