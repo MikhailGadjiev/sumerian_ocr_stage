@@ -1,0 +1,19 @@
+[project]
+name = "sumerian-ocr-stage"
+version = "0.1.0"
+description = "Human-in-the-loop OCR stage for Sumerian cuneiform recognition"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "gradio",
+    "ultralytics",
+    "scikit-learn",
+    "opencv-python",
+    "pillow",
+    "pyyaml",
+    "numpy",
+    "torch",
+    "torchvision"
+]
+
+[tool.uv]
+package = false

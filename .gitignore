@@ -5,3 +5,6 @@ weights/
 *.safetensors
 __pycache__/
 *.pyc
+
+.venv/
+uv.lock
