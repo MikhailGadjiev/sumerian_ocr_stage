@@ -15,17 +15,17 @@ Human-in-the-loop OCR stage for Sumerian cuneiform recognition.
 ## Architecture
 
 Image
-↓
+->
 YOLO detection
-↓
+->
 Bounding boxes
-↓
+->
 Reading order reconstruction
-↓
+->
 OCR sequence
-↓
+->
 Expert correction
-↓
+->
 Autography rendering
 
 ## Launch
