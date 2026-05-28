@@ -21,7 +21,8 @@ from PIL import Image, ImageDraw, ImageFont
 from sklearn.cluster import DBSCAN
 from ultralytics import YOLO
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+#
+REPO_ROOT = Path(__file__).resolve().parent
 YOLO_DIR = Path(__file__).resolve().parent
 
 from CER import CER, reading_order  # noqa: E402
@@ -473,8 +474,16 @@ def build_demo(
     font_path: Path | None,
     font_warning: str | None,
 ) -> gr.Blocks:
+
+
+    print("DEBUG: loading YOLO model:", model_path, flush=True)
     model = YOLO(str(model_path))
+    print("DEBUG: YOLO model loaded", flush=True)
+
+    print("DEBUG: loading class names", flush=True)
     names = load_class_names(dataset_yaml, model)
+    print("DEBUG: class names loaded:", len(names), flush=True)
+
     catalog_pairs = glyph_catalog_choices(names)
 
     def lineart_views(

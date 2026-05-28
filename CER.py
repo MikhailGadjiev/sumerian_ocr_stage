@@ -8,7 +8,7 @@ import re
 
 import re
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parent
 unicode_to_charname_json = REPO_ROOT / "dataset/MaiCuBeDa/utils/utils/unicode_to_signnames.json"
 with open(unicode_to_charname_json,'r',encoding='utf-8') as f:
     unicode_to_charname = json.load(f)
